@@ -1,0 +1,276 @@
+:root {
+  --navy: #001F3F;
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  --accent: #003366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lora', serif;
+  background-color: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: 'Playfair Display', serif;
+}
+
+#webgl-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  mix-blend-mode: difference;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 2rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--white);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.hero h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 400;
+  color: #B0C4DE;
+  margin-bottom: 2rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--white);
+  color: var(--navy);
+  background-color: var(--white);
+  text-decoration: none;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: transparent;
+  color: var(--white);
+}
+
+/* Services */
+.services {
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+.services h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 4rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+.card {
+  padding: 3rem;
+  border: 1px solid rgba(0, 31, 63, 0.1);
+  background: var(--light-gray);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card p {
+  line-height: 1.8;
+  color: #444;
+}
+
+/* Experience (3D Section) */
+.experience {
+  position: relative;
+  /* Make it tall so we can scroll through the animation */
+  height: 200vh;
+  align-items: flex-start;
+  background-color: transparent; /* Lets canvas show through */
+}
+
+.scroll-text-container {
+  position: sticky;
+  top: 30vh;
+  width: 50%;
+  pointer-events: none;
+}
+
+.scroll-trigger-text {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+}
+
+.scroll-trigger-text.active {
+  opacity: 1;
+}
+
+/* FAQ Section */
+.faq {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.faq h2 {
+  font-size: 3.5rem;
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 2rem;
+}
+
+.faq-item h4 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.faq-item p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #B0C4DE;
+}
+
+/* Footer */
+footer {
+  background-color: #000B18;
+  padding: 4rem 0 2rem;
+  text-align: center;
+}
+
+.footer-content {
+  margin-bottom: 3rem;
+}
+
+.footer-content .logo {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* Utils */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.reveal-card {
+  opacity: 0;
+  transform: translateY(50px);
+}
